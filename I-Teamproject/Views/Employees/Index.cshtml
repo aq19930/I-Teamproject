@@ -1,0 +1,97 @@
+﻿@model IEnumerable<I_Teamproject.Models.Employee>
+
+@{
+    ViewData["Title"] = "Employees";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="fw-bold text-primary">Employees Directory</h2>
+        <a asp-action="Create" class="btn btn-success shadow-sm">
+            <i class="bi bi-person-plus-fill"></i> Add Employee
+        </a>
+    </div>
+
+    <!-- Search box -->
+    <div class="input-group mb-4 shadow-sm">
+        <span class="input-group-text bg-primary text-white">
+            <i class="bi bi-search"></i>
+        </span>
+        <input type="text" id="employeeSearch" class="form-control" placeholder="Search employees by name, email, position, or department...">
+    </div>
+
+    <div class="row" id="employeeCards">
+        @foreach (var item in Model)
+        {
+            <div class="col-md-4 mb-4 employee-card" data-aos="zoom-in" data-aos-duration="700">
+                <div class="card shadow-lg border-0 h-100">
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold text-dark">
+                            <i class="bi bi-person-badge text-primary"></i>
+                            @item.FirstName @item.MiddleName @item.LastName
+                        </h5>
+                        <p class="card-text text-muted mb-1">
+                            <i class="bi bi-credit-card-2-front text-secondary"></i>
+                            <strong>ID:</strong> @item.NationalIdentity
+                        </p>
+                        <p class="card-text text-muted mb-1">
+                            <i class="bi bi-envelope-at text-secondary"></i>
+                            <strong>Email:</strong> @item.Email
+                        </p>
+                        <p class="card-text text-muted mb-1">
+                            <i class="bi bi-telephone text-secondary"></i>
+                            <strong>Phone:</strong> @item.PhoneNumber
+                        </p>
+                        <p class="card-text text-muted mb-1">
+                            <i class="bi bi-briefcase text-secondary"></i>
+                            <strong>Position:</strong> @item.Position
+                        </p>
+                        <p class="card-text text-muted mb-1">
+                            <i class="bi bi-building text-secondary"></i>
+                            <strong>Department:</strong> @item.Department?.DepartmentName
+                        </p>
+                    </div>
+                    <div class="card-footer bg-light d-flex justify-content-between">
+                        <a asp-action="Edit" asp-route-id="@item.EmployeeId" class="btn btn-sm btn-warning">
+                            <i class="bi bi-pencil-square"></i> Edit
+                        </a>
+                       
+                        <a asp-action="Delete" asp-route-id="@item.EmployeeId" class="btn btn-sm btn-danger">
+                            <i class="bi bi-trash"></i> Delete
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+        @if (TempData["Success"] != null)
+        {
+                <text>
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Success',
+                        text: '@TempData["Success"]',
+                        timer: 2000,
+                        showConfirmButton: false
+                    });
+                </text>
+        }
+        else if (TempData["Error"] != null)
+        {
+                <text>
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Error',
+                        text: '@TempData["Error"]'
+                    });
+                </text>
+        }
+    </script>
+}
+
